@@ -29,11 +29,16 @@ while (choice != 4)
             if (string.IsNullOrWhiteSpace(input))
             {
                 TodoList.Add(name);
+                Console.WriteLine("Task Added Successfully .... ");
             }
             else
             {
-               if(int.TryParse(input, out int priority)&&priority>0)
-                TodoList.Add(name,priority);
+               if(int.TryParse(input, out int priority) && priority > 0)
+                {
+                    TodoList.Add(name, priority);
+                    Console.WriteLine("Task Added Successfully .... ");
+                }
+               
                else
                     Console.WriteLine("invalid priority");
             }
@@ -44,14 +49,19 @@ while (choice != 4)
             TodoList.Show();
             Console.WriteLine("Enter the number of task you want to complete : ");
             bool no = int.TryParse(Console.ReadLine(), out int n);
-            if(no)
-            TodoList.Complete(n);
+            if (no)
+            {
+                TodoList.Complete(n);
+                Console.WriteLine("Task Completed Successfully ... ");
+            }
+            
             else
                 Console.WriteLine("please enter a valid number ");
             break;
         case 3:
             Console.WriteLine("----- All Tasks -----");
             TodoList.Show();
+            Console.WriteLine("------------------------\n");
             break;
         case 4:
             choice = 4;
